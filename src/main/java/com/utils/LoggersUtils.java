@@ -1,41 +1,24 @@
 package com.utils;
 
-import org.apache.log4j.PropertyConfigurator;
-import org.testng.log4testng.Logger;
+import java.util.logging.Logger;
 
-public class LoggersUtils {
+/** Legacy reporting logger using the JDK logging API. */
+public final class LoggersUtils {
+    private static final LoggersUtils INSTANCE = new LoggersUtils();
+    private static volatile Logger log = Logger.getLogger(LoggersUtils.class.getName());
 
-	private static LoggersUtils loggersUtils;
-	private static Logger log;
+    private LoggersUtils() { }
 
-	public LoggersUtils() {
-		if (loggersUtils != null) {
-			throw new RuntimeException("Use getInstance() method to create the object.");
-		}
-	}
+    public static LoggersUtils getInstance(Class<?> owner) {
+        log = Logger.getLogger(owner.getName());
+        return INSTANCE;
+    }
 
-	public LoggersUtils(Class<?> className) {
-		setLog(Logger.getLogger(className));
-		PropertyConfigurator.configure("./src/test/resources/log4j.properties");
-	}
+    public static Logger getLog() {
+        return log;
+    }
 
-	public static LoggersUtils getInstance(Class<?> className) {
-
-		if (loggersUtils == null) {
-			synchronized (LoggersUtils.class) {
-				if (loggersUtils == null)
-					loggersUtils = new LoggersUtils(className);
-			}
-		}
-		return loggersUtils;
-	}
-
-	public static Logger getLog() {
-		return log;
-	}
-
-	public static void setLog(Logger log) {
-		LoggersUtils.log = log;
-	}
-
+    public static void setLog(Logger logger) {
+        log = logger;
+    }
 }

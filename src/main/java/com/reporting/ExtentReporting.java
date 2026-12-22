@@ -92,7 +92,7 @@ public class ExtentReporting {
 		switch (status) {
 			case FAIL:
 				test.fail(message);
-				LoggersUtils.getLog().fatal(message);
+				LoggersUtils.getLog().severe(message);
 				break;
 			case INFO:
 				test.info(message);
@@ -107,7 +107,7 @@ public class ExtentReporting {
 				break;
 			case WARNING:
 				test.warning(message);
-				LoggersUtils.getLog().warn(message);
+				LoggersUtils.getLog().warning(message);
 				break;
 			default:
 				break;
@@ -123,7 +123,7 @@ public class ExtentReporting {
 		switch (status) {
 			case FAIL:
 				test.fail(message, mediaModel);
-				LoggersUtils.getLog().fatal(message);
+				LoggersUtils.getLog().severe(message);
 				break;
 			case INFO:
 				test.info(message, mediaModel);
@@ -138,7 +138,7 @@ public class ExtentReporting {
 				break;
 			case WARNING:
 				test.warning(message, mediaModel);
-				LoggersUtils.getLog().warn(message);
+				LoggersUtils.getLog().warning(message);
 				break;
 			default:
 				break;
