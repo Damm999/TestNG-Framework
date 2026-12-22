@@ -1,9 +1,25 @@
-test-output
-reports
-screenshots
-log
-target/**
-/target/
-.vscode
-# Default ignored files
-.idea
+# Maven and generated test output
+target/
+test-output/
+reports/
+screenshots/
+log/
+specweft-report.html
+.report-history/
+*.log
+
+# IDE and local workspace files
+.idea/
+.metadata/
+.settings/
+.classpath
+.factorypath
+.project
+.vscode/
+*.code-workspace
+*.iml
+
+# Locally installed browser drivers
+*.exe
+*.jar
+/Selenium_Grid/
