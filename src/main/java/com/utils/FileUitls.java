@@ -1,6 +1,8 @@
 package com.utils;
 
-import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class FileUitls {
 
@@ -10,16 +12,9 @@ public class FileUitls {
 	 * @return
 	 */
 	public static String getReportsFolderPath(String folderName) {
-		String path = "reports/" + folderName;
-		String filePath = "";
-		File file = new File(path);
-
-		if (file.exists()) {
-			file.mkdir();
-			filePath = file.getAbsolutePath();
-		} else
-			filePath = file.getAbsolutePath();
-
-		return filePath;
+		Path path = Path.of("reports", folderName).toAbsolutePath();
+		try { Files.createDirectories(path); }
+		catch (IOException e) { throw new IllegalStateException("Cannot create report directory " + path, e); }
+		return path.toString();
 	}
 }

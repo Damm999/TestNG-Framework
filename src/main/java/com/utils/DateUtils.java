@@ -1,8 +1,7 @@
 package com.utils;
 
-import java.text.FieldPosition;
-import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class DateUtils {
 
@@ -11,7 +10,6 @@ public class DateUtils {
 	 * @return
 	 */
 	public static String getTimeStamp() {
-		String simpleDate = new SimpleDateFormat("yyyyMMddhhmmss").format(new Date());
-		return simpleDate;
+		return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmssSSS"));
 	}
 }

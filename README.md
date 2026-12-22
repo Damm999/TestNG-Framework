@@ -1,15 +1,28 @@
-![example branch parameter](https://github.com/Damm999/TestNG-Framework/actions/workflows/mvn.yml/badge.svg?branch=master)
-----------------------------------------
+# TestNG automation framework
 
-# Pre-Requisites
-> Before working with this framework, please ensure you have jdk 13 and testNG lib
+Selenium and TestNG browser tests for [The Internet](https://the-internet.herokuapp.com).
+The default suite covers authentication, forms and element interactions.
 
-# TestNG-Framework
- - To build image `docker build . -t testng/latest`
- - To execute You can run files under `src/test/java/testing` or from `TestNG.xml` file
- - To execute via mvn -> `mvn clean install`
+## Run locally
 
-## Features:
-- Implementation of extent reporting.
-- Added log4j.
-- Easy integration with jenkins
+Install Java 17+, Maven and Edge, Chrome or Firefox. Selenium Manager resolves
+the driver when one is not provided.
+
+```sh
+mvn test
+mvn "-Dspecweft.browser=chrome" test
+```
+
+See [PRACTICE_SUITE.md](PRACTICE_SUITE.md) for configuration, browser options,
+screenshots and generating a Specweft report.
+
+## Layout
+
+- `src/main/java/com/config`: validated framework settings.
+- `src/main/java/com/driver`: browser factory and compatibility facade.
+- `src/test/java/com/practice`: browser lifecycle and page objects.
+- `src/test/java/com/testing`: test scenarios.
+- `testNG-p.xml`: suite used by Maven; `testNG.xml` is available for IDE runs.
+
+The older `AppTest` and `AppTest2` classes remain for reference and are not
+included in the default suite.
