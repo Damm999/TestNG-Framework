@@ -24,5 +24,3 @@ screenshots and generating a Specweft report.
 - `src/test/java/com/testing`: test scenarios.
 - `testNG-p.xml`: suite used by Maven; `testNG.xml` is available for IDE runs.
 
-The older `AppTest` and `AppTest2` classes remain for reference and are not
-included in the default suite.

@@ -47,9 +47,6 @@ test, including failures.
 - `com.practice.pages`: page interactions and locators.
 - `PracticeSiteTest`: scenarios and assertions.
 
-The older test classes remain available for reference and retain their
-original lifecycle. They have not been migrated to the new parallel-safe base.
-
 ## Specweft report
 
 After the suite, import the TestNG XML and allow attachments under the
