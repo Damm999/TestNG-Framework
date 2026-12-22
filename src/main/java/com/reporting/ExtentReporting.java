@@ -39,7 +39,7 @@ public class ExtentReporting {
 		} catch (ClassNotFoundException e) {
 			System.err.println("Please check the logger initilization package name for class: " + name
 					+ " in createExtentReports() method.");
-			System.exit(1);
+			throw new IllegalStateException("Cannot initialize report logger for " + name, e);
 		}
 
 		String folderName = FileUitls.getReportsFolderPath(name);

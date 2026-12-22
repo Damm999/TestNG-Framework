@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite thread-count="2" name="Suite" parallel="classes">
-  <test thread-count="2" name="Test" parallel="classes">
+<suite name="The Internet Practice">
+  <test name="Web scenarios">
     <classes>
-      <class name="com.sanity.Sanity"/>
+      <class name="com.testing.PracticeSiteTest"/>
     </classes>
   </test> <!-- Test -->
 </suite> <!-- Suite -->
